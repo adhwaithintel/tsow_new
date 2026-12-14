@@ -1,0 +1,445 @@
+{
+  "sections": {
+    "Engagement overview": [
+      "company_name",
+      "product_name",
+      "bu",
+      "value_proposition",
+      "use_case"
+    ],
+    "Key contacts": [
+      "intel_contact",
+      "isv_contact",
+      "crm_contact"
+    ],
+    "Targeted AI approach": [
+      "ai_workload",
+      "models",
+      "model_optimizations",
+      "intel_software_stack",
+      "os",
+      "intel_target_hardware"
+    ],
+    "Performance and delivery": [
+      "performance_metrics",
+      "success_criteria",
+      "dependencies"
+    ]
+  },
+  "fields": [
+    {
+      "key": "company_name",
+      "label": "Company Name",
+      "aliases": [
+        "Company",
+        "Organization",
+        "ISV Name",
+        "Partner Name",
+        "Customer"
+      ],
+      "definition": "The external company (ISV) whose product is being optimized with Intel.",
+      "rules": [
+        "Use the ISV's official name as written; keep a stated abbreviation.",
+        "If several companies appear, choose the ISV whose solution is in scope."
+      ],
+      "avoid": [
+        "Intel",
+        "an end customer (unless it is the ISV)",
+        "a product or model name",
+        "a name guessed from an e-mail domain"
+      ],
+      "format": "One name."
+    },
+    {
+      "key": "product_name",
+      "label": "Product Name",
+      "aliases": [
+        "Product",
+        "Solution Name",
+        "Application Name",
+        "Platform Name"
+      ],
+      "definition": "The stated name of the product, platform or solution being optimized.",
+      "rules": [
+        "The name must appear in the document as a name. A description, a model name or a framework is not a product name.",
+        "Never build a name from a description. If no product name is stated, return an empty value."
+      ],
+      "avoid": [
+        "company name",
+        "model name",
+        "framework or serving engine",
+        "a URL"
+      ],
+      "format": "One name."
+    },
+    {
+      "key": "bu",
+      "label": "BU",
+      "aliases": [
+        "Business Unit",
+        "Intel BU"
+      ],
+      "definition": "Intel Business Unit for this engagement. Allowed outputs: Cloud, Edge, or Cloud, Edge.",
+      "rules": [
+        "Step 1: if the document explicitly assigns an Intel Business Unit (for example 'Cloud BU' or 'Edge BU'), use that.",
+        "Step 2: otherwise read the ANSWER about where THIS product is deployed (not the question). The words 'Cloud BU' or 'Edge BU' are not required here. Cloud platform (AWS, Azure, GCP, OCI, IBM Cloud, Alibaba Cloud) -> Cloud. Customer-owned or on-premises servers, local, mobile or PC devices, industrial systems, edge devices -> Edge. Both stated as primary, for example 'Cloud + edge' -> Cloud, Edge.",
+        "An optional, alternative or 'also supported' deployment does not add a second value unless it is stated as primary.",
+        "Ignore other customers' systems and unrelated provider mentions. If deployment is absent, hypothetical, contradictory or unclear, return an empty value.",
+        "Informal answers count: 'cloud only', 'runs on AWS', 'on our own servers', 'edge boxes at the site'."
+      ],
+      "avoid": [
+        "industry vertical",
+        "the customer's internal department",
+        "question wording without its answer"
+      ],
+      "format": "Exactly Cloud, Edge, or Cloud, Edge; otherwise empty."
+    },
+    {
+      "key": "intel_contact",
+      "label": "Intel Contact",
+      "aliases": [
+        "Intel Team",
+        "IEM",
+        "TSE",
+        "Intel Participants"
+      ],
+      "definition": "Named Intel employees in the engagement.",
+      "rules": [
+        "Include a person only if the document states that they work at Intel (for example 'Name (Intel)' or an Intel role such as IEM or TSE).",
+        "Write 'Name (Role)' only when the role is stated; otherwise write the name only.",
+        "Informal statements count, for example 'intel contacts- Name', 'our Intel TSE is Name', 'Name from Intel'."
+      ],
+      "avoid": [
+        "ISV or client people",
+        "speakers with unclear affiliation",
+        "an employer guessed from a name"
+      ],
+      "format": "List of people."
+    },
+    {
+      "key": "isv_contact",
+      "label": "ISV Contact",
+      "aliases": [
+        "Partner Contacts",
+        "Customer Contacts",
+        "Client Participants",
+        "Company Contacts"
+      ],
+      "definition": "Named people who work for the ISV company.",
+      "rules": [
+        "Include a person only if the document states that they work for the ISV.",
+        "A speaker is not ISV staff just because they are not from Intel.",
+        "Write 'Name (Title)' only when the title is stated; otherwise write the name only.",
+        "Informal statements count, for example 'client side: Name', 'customer contact Name', 'Name from <the ISV>'."
+      ],
+      "avoid": [
+        "Intel people",
+        "unidentified speakers"
+      ],
+      "format": "List of people."
+    },
+    {
+      "key": "crm_contact",
+      "label": "CRM Contact",
+      "aliases": [
+        "CRM ID",
+        "Salesforce ID",
+        "Contact ID",
+        "Account ID",
+        "Opportunity ID"
+      ],
+      "definition": "Salesforce CRM record identifier associated with this engagement. This field can be a Contact, Account, Opportunity, or another Salesforce record.",
+      "rules": [
+        "Return the exact complete Salesforce record ID (15 or 18 alphanumeric characters) or exact Salesforce record URL found in THIS source; preserve every character and its original case.",
+        "Accept Contact (commonly 003...), Account (001...), Opportunity (006...), and other Salesforce object IDs when tied to Salesforce/CRM.",
+        "Recognize CRM ID, Salesforce ID, SFDC ID, Contact ID, Account ID, Opportunity ID, Record ID, and salesforce.com/force.com record URLs.",
+        "For a URL, require a complete 15/18-character record ID; return the exact URL when present, otherwise the exact ID.",
+        "Reject partial, truncated or reconstructed IDs and unrelated meeting, ticket, incident, phone, Jira, task or arbitrary reference codes.",
+        "User Prompt only: a standalone complete ID may be accepted without a label unless its context identifies it as unrelated. If none exists, return an empty string."
+      ],
+      "avoid": [
+        "partial or truncated IDs",
+        "unrelated meeting/ticket/incident/phone/task IDs",
+        "altered or reconstructed IDs"
+      ],
+      "format": "One exact 15/18-character Salesforce ID or exact Salesforce record URL; otherwise empty."
+    },
+    {
+      "key": "value_proposition",
+      "label": "Value Proposition",
+      "aliases": [
+        "Business Value",
+        "Business Benefits",
+        "Engagement Rationale",
+        "Why Intel"
+      ],
+      "definition": "Why this engagement matters: the problem solved, the benefit, and why Intel's platform or collaboration is relevant.",
+      "rules": [
+        "Write one paragraph of 3 to 5 sentences (about 350 to 900 characters; never more than 1,014): (1) the problem or goal, (2) what the ISV's product does about it, (3) the expected benefit or outcome, (4) why Intel hardware, software or this collaboration matters, only if the document says so.",
+        "Use only what the document states. If the document supports less, write fewer sentences, but do not stop at one short sentence when more is stated.",
+        "No revenue, adoption or market claims. Keep opportunities conditional ('could', 'potential').",
+        "Maximum 1,014 characters including spaces."
+      ],
+      "avoid": [
+        "company history",
+        "unrelated roadmap"
+      ],
+      "format": "One paragraph of 3-5 sentences (about 350-900 characters); maximum 1,014 characters."
+    },
+    {
+      "key": "use_case",
+      "label": "Use Case",
+      "aliases": [
+        "Application",
+        "AI Use Case",
+        "Target Application",
+        "Business Use Case"
+      ],
+      "definition": "What the product does in practice: application domain, input, processing and output.",
+      "rules": [
+        "Describe the scenario in short action phrases (detection, summarization, prediction, search).",
+        "If several use cases are listed but one is chosen as the focus, give the chosen one.",
+        "Maximum 189 characters including spaces. Choose the most important tasks."
+      ],
+      "avoid": [
+        "company background",
+        "the optimization activity itself",
+        "hardware availability"
+      ],
+      "format": "One concise sentence or up to 3 short bullets; maximum 189 characters."
+    },
+    {
+      "key": "ai_workload",
+      "label": "AI Workload",
+      "aliases": [
+        "Model Type",
+        "AI Domain",
+        "Workload",
+        "AI Approach"
+      ],
+      "definition": "Workload categories of the solution. Allowed values only: CV, NLP, LLM, GenAI, GNN, VLM.",
+      "rules": [
+        "Classify by what the models do, not by model names or the industry.",
+        "CV: images, video, OCR, document images. NLP: understanding, classification or embeddings of text (a BERT-style model is NLP unless it generates text). LLM: text generation or chat. GenAI: generating images, audio or other content. GNN: graph neural networks. VLM: one model that takes image and text together.",
+        "A separate CV model plus a separate LLM that queries its output is CV and LLM, not VLM.",
+        "Return only the allowed values. No other labels.",
+        "Task hints: intent, sentiment or text classification and entity extraction -> NLP; node classification, link prediction or graph embeddings -> GNN. Return the category, never the model name.",
+        "LLM generates or chats in text. A model that only reads text to classify, tag or embed it is NLP, not LLM. GenAI means generating images, audio or other content (or generative AI stated as such).",
+        "Informal descriptions count: a chatbot or assistant is LLM; reading images or video is CV; tagging or classifying text is NLP; graph models are GNN; creating images or audio is GenAI."
+      ],
+      "avoid": [
+        "model names",
+        "framework names",
+        "hardware",
+        "any value outside the six allowed ones"
+      ],
+      "format": "List of allowed values."
+    },
+    {
+      "key": "intel_software_stack",
+      "label": "Intel Software Stack",
+      "aliases": [
+        "Intel Software",
+        "Intel Runtime",
+        "Inference Engine",
+        "Intel Tools"
+      ],
+      "definition": "Intel software products named in the document as used, evaluated, planned or proposed for this engagement.",
+      "rules": [
+        "Copy only Intel software that the document names. Known names include OpenVINO, OpenVINO GenAI, IPEX (Intel Extension for PyTorch), oneAPI, oneDNN, Intel MKL, Intel Neural Compressor, DL Streamer and LLM-Scaler. This list helps recognition only: never output a name the document does not contain.",
+        "IPEX is Intel software. PyTorch alone, ONNX, TensorRT, CUDA, DeepStream, vLLM, Docker and Kubernetes are not.",
+        "Intel hardware (Xeon, Core Ultra, Arc, Gaudi) is not software.",
+        "If no Intel software is named, return an empty list. Python adds defaults later; never add them."
+      ],
+      "avoid": [
+        "generic PyTorch without IPEX",
+        "non-Intel tools",
+        "hardware names"
+      ],
+      "format": "List of Intel software names; empty if none is named."
+    },
+    {
+      "key": "models",
+      "label": "Models",
+      "aliases": [
+        "Model/s",
+        "Model Name",
+        "AI Models",
+        "Model Architecture",
+        "Topology"
+      ],
+      "definition": "Named AI/ML models and architectures used or planned.",
+      "rules": [
+        "List every named model, not only the main one. Keep exact names, versions and sizes.",
+        "Include named adapters (for example LoRA) and graph model types (GNN, TGN) that are part of the design.",
+        "Add a role in brackets only when the document states it."
+      ],
+      "avoid": [
+        "frameworks",
+        "serving engines",
+        "hardware",
+        "tasks without a model name"
+      ],
+      "format": "List of model names."
+    },
+    {
+      "key": "model_optimizations",
+      "label": "Model Optimizations",
+      "aliases": [
+        "Precision Formats",
+        "Quantization",
+        "Model Precision",
+        "Model Compression"
+      ],
+      "definition": "Numeric precision formats written in the document for the optimized models.",
+      "rules": [
+        "Copy only formats that are written in the document (INT/FP/BF-type number formats).",
+        "If none is written, return an empty list. Python adds defaults later; never add them."
+      ],
+      "avoid": [
+        "software engines",
+        "hardware names",
+        "LoRA or adapters",
+        "pruning or other optimization methods"
+      ],
+      "format": "List of precision formats; empty if none is written."
+    },
+    {
+      "key": "os",
+      "label": "OS",
+      "aliases": [
+        "Operating System",
+        "Deployment OS",
+        "Platform OS"
+      ],
+      "definition": "Operating system and version of the workload environment.",
+      "rules": [
+        "Keep the exact name and version.",
+        "Use separate lines only if training and inference differ."
+      ],
+      "avoid": [
+        "Docker",
+        "programming languages",
+        "frameworks"
+      ],
+      "format": "Usually one line."
+    },
+    {
+      "key": "intel_target_hardware",
+      "label": "Intel Target Hardware",
+      "aliases": [
+        "Target Hardware",
+        "Intel Platform",
+        "Hardware Platform",
+        "Intel System"
+      ],
+      "definition": "Intel hardware that is targeted, preferred, proposed or evaluated for the optimization.",
+      "rules": [
+        "Intel hardware only. The customer's current NVIDIA or AMD hardware is not the Intel target.",
+        "Keep family, codename, SKU and accelerator count exactly as written. Never guess a SKU.",
+        "Write the hardware name only. Do not add words such as proposed or preferred."
+      ],
+      "avoid": [
+        "NVIDIA or AMD",
+        "cloud instance types with no Intel identification",
+        "software"
+      ],
+      "format": "List of Intel platform names."
+    },
+    {
+      "key": "performance_metrics",
+      "label": "Performance Metrics",
+      "aliases": [
+        "KPIs",
+        "Evaluation Metrics",
+        "Benchmark Metrics",
+        "Metrics"
+      ],
+      "definition": "The NAMES of the measures that appear in Success Criteria. Same measures, name only.",
+      "rules": [
+        "For every target written in Success Criteria, return the name of the measure it targets (for the target 'p95 latency below 80 ms' the name is 'p95 latency').",
+        "Name only: no numbers, operators, units, hardware, workload or conditions. Those belong in Success Criteria.",
+        "Use the same measure names as Success Criteria. Do not add a measure that Success Criteria does not contain (Python enforces this).",
+        "If the document names measures but states no targets, list those measure names.",
+        "If no measure is named, return an empty list. Maximum 160 characters in total."
+      ],
+      "avoid": [
+        "target statements",
+        "numeric values",
+        "acceptance conditions",
+        "generic performance improvement"
+      ],
+      "format": "List of short metric names; maximum 160 characters in total."
+    },
+    {
+      "key": "success_criteria",
+      "label": "Success Criteria",
+      "aliases": [
+        "Acceptance Criteria",
+        "Targets",
+        "Success Metrics",
+        "Optimization Goals",
+        "Benchmark Targets"
+      ],
+      "definition": "Measurable targets and the conditions under which they apply. Each target names its measure.",
+      "rules": [
+        "Write each criterion as: measure + target value + condition. Keep numbers, units, operators (<, <=, >=), percentiles, workload, concurrency, baseline and hardware exactly.",
+        "Always keep the measure name in the criterion, because Performance Metrics is the list of these names.",
+        "Keep status words (target, proposed, evaluate). Do not turn an aspiration into a commitment. Do not invent a number.",
+        "Add a non-numeric condition only when it is stated as acceptance (for example 'maintain baseline accuracy').",
+        "Maximum 276 characters in total."
+      ],
+      "avoid": [
+        "a measure without a target",
+        "business claims"
+      ],
+      "format": "Short bullets; maximum 276 characters in total."
+    },
+    {
+      "key": "dependencies",
+      "label": "Dependencies",
+      "aliases": [
+        "Optimization Lead",
+        "Prerequisites",
+        "Collaboration Model",
+        "Optimization Ownership"
+      ],
+      "definition": "Prerequisites or ownership that the document says are required or agreed. Allowed labels only: Hardware availability; Virtual machine availability; Availability of client benchmarks/client scripts; Self-optimization (customer-led); Co-development optimization; TSE-led optimization.",
+      "rules": [
+        "Hardware availability: hardware must be provided or made available to the team. Discussing a hardware model is not enough.",
+        "Virtual machine availability: a VM must be provided or accessible.",
+        "Availability of client benchmarks/client scripts: the client must provide or share benchmark or inference scripts. 'The client uses its own scripts' alone does not count.",
+        "TSE-led optimization: Intel TSE explicitly leads or owns the optimization. Self-optimization (customer-led): the customer explicitly does the optimization. Co-development optimization: both sides explicitly develop it together.",
+        "Never infer ownership from who attended or who supplied information. Questions, possibilities, suggestions and rejected options are not dependencies.",
+        "If nothing is explicitly supported, return an empty list. There is no default.",
+        "Informal wording counts when it clearly states who does what: 'we will share our test scripts' = client scripts; 'Intel will tune it' = TSE-led optimization; 'we will tune it ourselves' = Self-optimization (customer-led); 'we will work on it together' = Co-development optimization; 'we need a machine from Intel' = Hardware availability."
+      ],
+      "avoid": [
+        "datasets",
+        "weights",
+        "repositories",
+        "licenses",
+        "meetings",
+        "generic access to Intel resources"
+      ],
+      "format": "List of the allowed labels; empty if none."
+    }
+  ],
+  "source_instructions": {
+    "user_prompt": {
+      "label": "User prompt",
+      "notes": "The engagement owner's own instructions, usually short. Fill only the fields the text states. Leave every other field empty. Statements here are the latest decisions. Short, informal or fragmentary writing is normal here (for example 'intel contacts- Name' or 'crm id ...'). Treat each fragment as a statement about the field it names, even when the wording is loose.",
+      "use_aliases": false
+    },
+    "questionnaire": {
+      "label": "Questionnaire",
+      "notes": "A form filled in by the ISV. Lines look like 'Label: answer'. Read the answer, not the question. Training and Inference columns may hold current items or targets: decide from the label and context. The form rarely names Intel people, Intel hardware, targets or dependencies; leave those empty unless the form states them. Use the 'Form labels' in the field guide to find each field. For BU, read the answers to the deployment questions (cloud, on-premises, edge); 'Cloud + edge' means Cloud, Edge. Answers may be precise or vague. Use a vague answer when it still clearly points to a value; leave the field empty when it does not.",
+      "use_aliases": true
+    },
+    "transcript": {
+      "label": "Meeting transcript",
+      "notes": "A meeting transcript. Each turn starts with a timestamp and a speaker label such as 'Name (Company):'. The label in brackets is that person's stated affiliation. Copy names exactly as written. Separate decisions from ideas, questions and proposals. A later statement replaces an earlier one. Small talk is not evidence. People may speak loosely. Use a loosely worded statement when it clearly points to a value.",
+      "use_aliases": false
+    }
+  }
+}

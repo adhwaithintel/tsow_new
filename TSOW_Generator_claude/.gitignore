@@ -1,0 +1,17 @@
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environment and generated runtime data
+.venv/
+venv/
+runs/
+logs/
+.streamlit/secrets.toml
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
